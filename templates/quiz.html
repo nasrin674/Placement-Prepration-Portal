@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Aptitude Quiz</title>
+</head>
+<body>
+
+<h1>Aptitude Quiz</h1>
+
+<form method="POST">
+
+    {% for q in questions %}
+
+        <h3>{{ q[1] }}</h3>
+
+        <input type="radio" name="q{{ q[0] }}" value="{{ q[2] }}"> {{ q[2] }} <br>
+
+        <input type="radio" name="q{{ q[0] }}" value="{{ q[3] }}"> {{ q[3] }} <br>
+
+        <input type="radio" name="q{{ q[0] }}" value="{{ q[4] }}"> {{ q[4] }} <br>
+
+        <br>
+
+    {% endfor %}
+
+    <button type="submit">Submit Quiz</button>
+
+</form>
+
+</body>
+</html>

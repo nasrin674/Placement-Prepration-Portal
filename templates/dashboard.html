@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <h1>Placement Preparation Portal</h1>
+
+        <h2>Welcome {{ username }}</h2>
+
+        <div class="card-container">
+
+            <div class="card">
+                <h3>Aptitude Quiz</h3>
+                <p>Practice aptitude questions.</p>
+                <a href="/quiz">Start Quiz</a>
+            </div>
+
+            <div class="card">
+                <h3>Coding Questions</h3>
+                <p>Prepare coding interviews.</p>
+            </div>
+
+            <div class="card">
+                <h3>Interview Questions</h3>
+                <p>HR and Technical interview preparation.</p>
+            </div>
+
+            <div class="card">
+                <h3>Logout</h3>
+                <a href="/logout">Logout</a>
+            </div>
+            <div class="card">
+                <h3>My Scores</h3>
+                <p>View quiz history.</p>
+                <a href="/scores">View Scores</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

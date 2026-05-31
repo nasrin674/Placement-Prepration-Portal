@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Scores</title>
+</head>
+<body>
+
+<h1>My Quiz Scores</h1>
+
+<table border="1">
+
+    <tr>
+        <th>Score</th>
+        <th>Total Questions</th>
+        <th>Date</th>
+    </tr>
+
+    {% for result in results %}
+
+    <tr>
+        <td>{{ result[0] }}</td>
+        <td>{{ result[1] }}</td>
+        <td>{{ result[2] }}</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>
