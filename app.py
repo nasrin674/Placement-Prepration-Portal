@@ -71,10 +71,55 @@ def login():
 @app.route('/dashboard')
 def dashboard():
 
-    if 'user' in session:
-        return render_template('dashboard.html', user=session['user'])
+    if 'user' not in session:
+        return redirect('/login')
 
-    return redirect('/login')
+    user_id = session['user_id']
+
+    cur = mysql.connection.cursor()
+
+    # Total quizzes attempted
+    cur.execute(
+        "SELECT COUNT(*) FROM results WHERE user_id=%s",
+        (user_id,)
+    )
+    quizzes_attempted = cur.fetchone()[0]
+
+    # Highest score
+    cur.execute(
+        "SELECT MAX(score) FROM results WHERE user_id=%s",
+        (user_id,)
+    )
+    highest_score = cur.fetchone()[0]
+
+    if highest_score is None:
+        highest_score = 0
+
+    # Latest score
+    cur.execute(
+        """
+        SELECT score
+        FROM results
+        WHERE user_id=%s
+        ORDER BY id DESC
+        LIMIT 1
+        """,
+        (user_id,)
+    )
+
+    latest = cur.fetchone()
+
+    latest_score = latest[0] if latest else 0
+
+    cur.close()
+
+    return render_template(
+        'dashboard.html',
+        user=session['user'],
+        quizzes_attempted=quizzes_attempted,
+        highest_score=highest_score,
+        latest_score=latest_score
+    )
 @app.route('/quiz', methods=['GET', 'POST'])
 def quiz():
 
@@ -115,7 +160,7 @@ def quiz():
 
         mysql.connection.commit()
         cur.close()
-        return f"Your Score: {score}/{total_questions}"
+        return render_template('result.html', score=score, total_questions=total_questions)
 
     cur.close()
 
